@@ -1,0 +1,357 @@
+/* =========================================================
+   Sistem Pakar CF - Kondisi Kulit
+   Responsive Web Design: PC/laptop, tablet, dan HP
+   Pendekatan: desktop-first dengan breakpoint
+     - >1024px        : PC / laptop
+     - 761px - 1024px : tablet / laptop kecil
+     - <=760px        : HP
+     - <=380px        : HP layar kecil
+   ========================================================= */
+
+:root{
+  --bg:#f5f7fb;
+  --card:#fff;
+  --text:#172033;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+  --accent:#4f46e5;
+  --accent2:#eef2ff;
+  --ok:#0f766e;
+}
+
+*,
+*::before,
+*::after{box-sizing:border-box}
+
+html{
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+
+body{
+  margin:0;
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.55;
+  overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+}
+
+img,svg,video{max-width:100%;height:auto}
+
+/* ---------- Layout ---------- */
+.container{
+  width:min(1050px,92%);
+  margin:clamp(16px,4vw,32px) auto clamp(40px,8vw,60px);
+}
+
+/* ---------- Hero ---------- */
+.hero{
+  background:linear-gradient(135deg,#111827,#4338ca);
+  color:#fff;
+  border-radius:22px;
+  padding:34px 36px;
+  margin-bottom:18px;
+  box-shadow:0 14px 34px rgba(15,23,42,.12);
+}
+.hero.compact{padding:34px 36px}
+.hero h1{margin:10px 0 8px;font-size:clamp(22px,4.6vw,30px);line-height:1.25}
+.hero p{margin:0;opacity:.9}
+
+.badge{
+  display:inline-block;
+  padding:6px 10px;
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:999px;
+  font-size:13px;
+  background:rgba(255,255,255,.08);
+}
+
+/* ---------- Notice ---------- */
+.notice{
+  background:#fff;
+  border:1px solid var(--border);
+  border-left:4px solid var(--accent);
+  border-radius:14px;
+  padding:14px 16px;
+  margin:18px 0;
+}
+.warning{border-left-color:#b45309}
+
+/* ---------- Cards ---------- */
+.question-card,
+.card,
+.result-main{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:22px;
+  margin:16px 0;
+  box-shadow:0 6px 18px rgba(15,23,42,.04);
+}
+.question-card{position:relative;scroll-margin-top:16px}
+.question-number{font-weight:700;color:var(--accent);font-size:14px}
+.question-card h2{font-size:18px;line-height:1.4;margin:5px 0 18px}
+.card h2{line-height:1.3}
+
+/* ---------- Pilihan jawaban (A-E) ---------- */
+.options{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:10px;
+}
+.option{
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:12px;
+  cursor:pointer;
+  background:#fff;
+  transition:.15s;
+  touch-action:manipulation;
+  -webkit-user-select:none;
+  user-select:none;
+}
+.option input{display:none}
+.option:has(input:checked){
+  border-color:var(--accent);
+  background:var(--accent2);
+  box-shadow:0 0 0 2px rgba(79,70,229,.1);
+}
+.option span{display:block}
+.option small{display:block;color:var(--muted);margin-top:4px}
+
+/* Efek hover hanya untuk perangkat dengan mouse (bukan layar sentuh) */
+@media (hover:hover){
+  .option:hover{border-color:#b8b6ff;background:#fafaff}
+  .option:has(input:checked):hover{background:var(--accent2)}
+  .btn:hover{filter:brightness(1.08)}
+}
+
+/* ---------- Tombol ---------- */
+.btn{
+  display:inline-block;
+  border:0;
+  border-radius:12px;
+  padding:13px 18px;
+  min-height:46px;
+  background:var(--accent);
+  color:#fff;
+  font:inherit;
+  font-weight:700;
+  cursor:pointer;
+  text-decoration:none;
+  text-align:center;
+  margin-top:14px;
+  touch-action:manipulation;
+}
+.btn.secondary{background:#111827}
+
+/* ---------- Hasil ---------- */
+.result-main{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:18px;
+  border-color:#c7d2fe;
+}
+.result-main h2{margin:4px 0}
+.result-main p{margin:0}
+.score{font-size:38px;font-weight:800;color:var(--accent);white-space:nowrap}
+.muted{color:var(--muted);font-size:14px}
+
+.bar-row{margin:15px 0}
+.bar-label{display:flex;justify-content:space-between;gap:10px;margin-bottom:7px}
+.bar-label strong{white-space:nowrap}
+.bar{height:12px;background:#e5e7eb;border-radius:999px;overflow:hidden}
+.bar span{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,#6366f1,#4f46e5);
+  border-radius:999px;
+}
+
+.formula{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  background:#111827;
+  color:#fff;
+  padding:12px 14px;
+  border-radius:10px;
+  overflow:auto;
+  overflow-wrap:anywhere;
+}
+
+/* ---------- Tabel ---------- */
+.table-wrap{overflow:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:#f8fafc}
+
+.actions{text-align:center}
+.actions .btn{margin:4px}
+
+/* ---------- Validasi pertanyaan yang belum dijawab ---------- */
+.question-card.is-missing{
+  border-color:#dc2626;
+  box-shadow:0 0 0 2px rgba(220,38,38,.10),0 6px 18px rgba(15,23,42,.04);
+}
+.question-card.is-missing .question-number{color:#dc2626}
+.validation-error{
+  border-left-color:#dc2626;
+  background:#fff7f7;
+}
+.validation-error p{margin:6px 0 0}
+
+
+/* =========================================================
+   TABLET / LAPTOP KECIL  (<= 1024px)
+   ========================================================= */
+@media (max-width:1024px){
+  .container{width:min(1050px,94%)}
+  .hero,
+  .hero.compact{padding:28px 28px}
+  .question-card,
+  .card,
+  .result-main{padding:20px}
+
+  .options{gap:8px}
+  .option{padding:10px 8px;font-size:13.5px}
+  .option small{font-size:12px}
+}
+
+
+/* =========================================================
+   HP  (<= 760px)
+   ========================================================= */
+@media (max-width:760px){
+  body{font-size:15.5px}
+  .container{width:calc(100% - 28px)}
+
+  .hero,
+  .hero.compact{
+    border-radius:18px;
+    padding:22px 20px;
+    margin-bottom:14px;
+  }
+  .badge{font-size:12px}
+
+  .notice{padding:12px 14px;margin:14px 0;border-radius:12px}
+
+  .question-card,
+  .card,
+  .result-main{
+    border-radius:16px;
+    padding:16px;
+    margin:12px 0;
+  }
+  .question-card h2{font-size:16.5px;margin:4px 0 14px}
+
+  /* Pilihan jawaban jadi daftar vertikal, area sentuh besar */
+  .options{grid-template-columns:1fr;gap:8px}
+  .option{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    min-height:50px;
+    padding:12px 14px;
+    font-size:15.5px;
+  }
+  .option::before{
+    content:"";
+    flex:0 0 20px;
+    width:20px;
+    height:20px;
+    border:2px solid #cbd5e1;
+    border-radius:50%;
+    background:#fff;
+    transition:.15s;
+  }
+  .option:has(input:checked)::before{
+    border-color:var(--accent);
+    background:var(--accent);
+    box-shadow:inset 0 0 0 3px #fff;
+  }
+  .option span{flex:1;min-width:0}
+  .option small{margin:0;font-size:13px;white-space:nowrap}
+
+  /* Tombol selebar layar agar mudah ditekan */
+  form > .btn,
+  .actions .btn{
+    display:block;
+    width:100%;
+    margin:14px 0 0;
+    min-height:50px;
+  }
+
+  /* Hasil utama ditumpuk */
+  .result-main{flex-direction:column;align-items:flex-start;gap:8px}
+  .result-main h2{font-size:20px}
+  .score{font-size:34px}
+
+  .bar-label{font-size:14.5px}
+  .formula{font-size:13px;padding:10px 12px}
+
+  /* Tabel detail berubah menjadi kartu per baris (label dari atribut data-label) */
+  .responsive-table{display:block}
+  .responsive-table thead{
+    position:absolute;
+    width:1px;
+    height:1px;
+    margin:-1px;
+    padding:0;
+    overflow:hidden;
+    clip:rect(0 0 0 0);
+    white-space:nowrap;
+    border:0;
+  }
+  .responsive-table tbody{display:block}
+  .responsive-table tr{
+    display:block;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:4px 12px;
+    margin-bottom:10px;
+    background:#fff;
+  }
+  .responsive-table td{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:14px;
+    padding:8px 0;
+    border-bottom:1px dashed var(--border);
+    text-align:right;
+  }
+  .responsive-table td:last-child{border-bottom:0}
+  .responsive-table td::before{
+    content:attr(data-label);
+    flex:0 0 auto;
+    font-weight:600;
+    color:var(--muted);
+    text-align:left;
+  }
+}
+
+
+/* =========================================================
+   HP LAYAR KECIL  (<= 380px)
+   ========================================================= */
+@media (max-width:380px){
+  .container{width:calc(100% - 20px)}
+  .hero,
+  .hero.compact{padding:18px 16px}
+  .question-card,
+  .card,
+  .result-main{padding:14px}
+  .option{padding:11px 12px;gap:10px}
+  .option small{font-size:12px}
+  .score{font-size:30px}
+}
+
+
+/* =========================================================
+   Preferensi aksesibilitas: kurangi animasi
+   ========================================================= */
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
